@@ -190,7 +190,7 @@ dependencies = [
 
 [[package]]
 name = "bot"
-version = "0.6.20"
+version = "0.6.21"
 dependencies = [
  "bot_commands",
  "bot_core",
@@ -201,7 +201,7 @@ dependencies = [
 
 [[package]]
 name = "bot_codegen"
-version = "0.6.20"
+version = "0.6.21"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -210,7 +210,7 @@ dependencies = [
 
 [[package]]
 name = "bot_commands"
-version = "0.6.20"
+version = "0.6.21"
 dependencies = [
  "bot_codegen",
  "bot_core",
@@ -228,7 +228,7 @@ dependencies = [
 
 [[package]]
 name = "bot_core"
-version = "0.6.20"
+version = "0.6.21"
 dependencies = [
  "bot_yt_playlist",
  "derive_builder 0.20.2",
@@ -243,7 +243,7 @@ dependencies = [
 
 [[package]]
 name = "bot_yt_playlist"
-version = "0.6.20"
+version = "0.6.21"
 dependencies = [
  "async-trait",
  "log",
