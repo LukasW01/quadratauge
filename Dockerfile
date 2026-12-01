@@ -1,11 +1,11 @@
-FROM lukemathwalker/cargo-chef:latest-rust-1.100.0-slim-trixie as build_base
+FROM lukemathwalker/cargo-chef:latest-rust-1.100.0-slim-trixie AS build_base
 
-FROM build_base as planner
+FROM build_base AS planner
 WORKDIR /bot
 COPY . .
 RUN cargo chef prepare --recipe-path recipe.json
 
-FROM build_base as cacher
+FROM build_base AS cacher
 WORKDIR /bot
 COPY --from=planner /bot/recipe.json recipe.json
 ENV RUSTUP_MAX_RETRIES=100
@@ -15,7 +15,7 @@ ENV CARGO_TERM_COLOR=always
 RUN apt-get update && apt-get install -y cmake && apt-get autoremove -y
 RUN cargo chef cook --release --recipe-path recipe.json 
 
-FROM build_base as builder
+FROM build_base AS builder
 WORKDIR /bot
 COPY . .
 COPY --from=cacher /bot/target target
@@ -26,8 +26,7 @@ ENV CARGO_NET_RETRY=100
 ENV CARGO_TERM_COLOR=always
 RUN cargo build --release --bin bot
 
-# Downloads yt-dlp & deno
-FROM bitnami/minideb:bullseye as packages
+FROM bitnami/minideb:trixie AS packages
 WORKDIR /packages
 COPY --from=builder /bot/.yt-dlprc .
 COPY --from=builder /bot/.denorc .
@@ -35,7 +34,7 @@ RUN apt-get update && apt-get install -y curl unzip
 RUN curl -L https://github.com/yt-dlp/yt-dlp/releases/download/$(cat .yt-dlprc)/yt-dlp_linux > yt-dlp && chmod +x yt-dlp
 RUN curl -L https://github.com/denoland/deno/releases/download/$(cat .denorc)/deno-$(uname -m)-unknown-linux-gnu.zip -o deno.zip && unzip deno.zip && chmod +x deno
 
-FROM bitnami/minideb:bullseye as python-builder
+FROM bitnami/minideb:trixie AS python-builder
 RUN apt-get update && apt-get install -y python3-minimal binutils && \
   rm -rf /usr/local/lib/python*/ensurepip && \
   rm -rf /usr/local/lib/python*/idlelib && \
@@ -45,7 +44,7 @@ RUN apt-get update && apt-get install -y python3-minimal binutils && \
   find /usr/local/bin -not -name 'python*' \( -type f -o -type l \) -exec rm {} \;&& \
   rm -rf /usr/local/share/*
 
-FROM bitnami/minideb:bullseye as runtime
+FROM bitnami/minideb:trixie AS runtime
 WORKDIR /bot
 COPY --from=builder /bot/target/release/bot bot
 COPY --from=packages /packages /usr/bin
