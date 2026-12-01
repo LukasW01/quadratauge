@@ -1,4 +1,4 @@
-image: "rust:1.98"
+image: "rust:1.100-alpine"
 
 stages:
 - sast
@@ -30,19 +30,17 @@ include:
 lint:
   stage: cargo
   before_script:
-    - apt update
-    - apt install cmake -y
+    - apk add cmake
     - rustup component add rustfmt
     - rustup component add clippy
   script:
-    - cargo fmt --check
+    - cargo fmt --all --check
     - cargo clippy --all-targets
 
 test:junit-report:
   stage: cargo
   before_script:
-    - apt update
-    - apt install cmake -y
+    - apk add cmake
     - mkdir -p $CARGO_HOME/bin && curl -LsSf https://get.nexte.st/latest/linux | tar zxf - -C $CARGO_HOME/bin
   script:
     - cargo nextest run --profile ci   
