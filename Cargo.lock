@@ -230,6 +230,7 @@ dependencies = [
 name = "bot_core"
 version = "0.6.20"
 dependencies = [
+ "bot_yt_playlist",
  "derive_builder 0.20.2",
  "log",
  "reqwest",
@@ -244,9 +245,14 @@ dependencies = [
 name = "bot_yt_playlist"
 version = "0.6.20"
 dependencies = [
+ "async-trait",
+ "log",
+ "reqwest",
  "serde",
  "serde_json",
+ "songbird",
  "thiserror 2.0.21",
+ "tokio",
 ]
 
 [[package]]

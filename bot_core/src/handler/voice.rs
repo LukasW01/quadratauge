@@ -21,3 +21,17 @@ impl songbird::EventHandler for InactiveHandler {
         None
     }
 }
+
+pub struct TrackErrorHandler;
+
+#[async_trait]
+impl songbird::EventHandler for TrackErrorHandler {
+    async fn act(&self, ctx: &EventContext<'_>) -> Option<Event> {
+        if let EventContext::Track(track_list) = ctx {
+            for (state, _) in *track_list {
+                error!("❌ Track failed to play: {:?}", state.playing);
+            }
+        }
+        None
+    }
+}

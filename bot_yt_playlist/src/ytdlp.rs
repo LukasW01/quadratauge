@@ -4,7 +4,7 @@ use std::{
     process::{Output, Stdio},
 };
 
-const YOUTUBE_DL_COMMAND: &str = "yt-dlp";
+pub(crate) const YOUTUBE_DL_COMMAND: &str = "yt-dlp";
 
 pub(crate) struct YtDlp {
     command: Command,

@@ -10,3 +10,8 @@ repository = "https://gitlab.com/LukasW01/quadratauge"
 serde_json = { workspace = true }
 thiserror = { workspace = true }
 serde = { workspace = true }
+log = { workspace = true }
+async-trait = { workspace = true }
+reqwest = { workspace = true }
+songbird = { workspace = true }
+tokio = { workspace = true, features = ["process", "time"] }

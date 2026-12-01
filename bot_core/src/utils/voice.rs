@@ -1,4 +1,5 @@
-use crate::{error::Error, http::get_http_client};
+use crate::{error::Error, handler::voice::TrackErrorHandler, http::get_http_client};
+use bot_yt_playlist::YouTube;
 use serenity::{
     all::{Guild, GuildId},
     cache::CacheRef,
@@ -8,7 +9,8 @@ use serenity::{
 };
 use songbird::{
     Songbird,
-    input::{Input, YoutubeDl},
+    events::{Event, TrackEvent},
+    input::Input,
     tracks::Track,
     tracks::TrackHandle,
 };
@@ -83,9 +85,9 @@ pub async fn add_song(
     let request_client = get_http_client(context).await;
     // Create the YoutubeDL source from url or search string
     let source = if is_url {
-        YoutubeDl::new(request_client, payload)
+        YouTube::new(request_client, payload)
     } else {
-        YoutubeDl::new(request_client, format!("ytsearch1:{payload}"))
+        YouTube::new(request_client, format!("ytsearch1:{payload}"))
     };
     let mut handler = call.lock().await;
 
@@ -95,6 +97,9 @@ pub async fn add_song(
 
     let track = Track::new_with_data(input, Arc::new(metadata.clone()));
     let track_handle = handler.enqueue(track).await;
+    if let Err(err) = track_handle.add_event(Event::Track(TrackEvent::Error), TrackErrorHandler) {
+        warn!("Unable to register track error handler: {err}");
+    }
 
     Ok((metadata, track_handle))
 }
