@@ -30,7 +30,7 @@ include:
 lint:
   stage: cargo
   before_script:
-    - apk add cmake
+    - apk add cmake build-base
     - rustup component add rustfmt
     - rustup component add clippy
   script:
@@ -40,7 +40,7 @@ lint:
 test:junit-report:
   stage: cargo
   before_script:
-    - apk add cmake
+    - apk add cmake build-base
     - mkdir -p $CARGO_HOME/bin && curl -LsSf https://get.nexte.st/latest/linux | tar zxf - -C $CARGO_HOME/bin
   script:
     - cargo nextest run --profile ci   
