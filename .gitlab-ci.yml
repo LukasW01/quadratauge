@@ -40,7 +40,7 @@ lint:
 test:junit-report:
   stage: cargo
   before_script:
-    - apk add cmake build-base
+    - apk add cmake build-base curl
     - mkdir -p $CARGO_HOME/bin && curl -LsSf https://get.nexte.st/latest/linux | tar zxf - -C $CARGO_HOME/bin
   script:
     - cargo nextest run --profile ci   
