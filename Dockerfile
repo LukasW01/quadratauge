@@ -1,4 +1,4 @@
-FROM lukemathwalker/cargo-chef:latest-rust-1.100.0-slim-trixie AS build_base
+FROM lukemathwalker/cargo-chef:latest-rust-1.100.1-slim-trixie AS build_base
 
 FROM build_base AS planner
 WORKDIR /bot
