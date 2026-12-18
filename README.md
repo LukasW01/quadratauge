@@ -33,7 +33,7 @@ cargo run
 
 ## Docker
 
-You can also run the bot using Docker. 
+A prebuilt image is published at `ghcr.io/lukasw01/quadratauge`. Run the bot with Docker Compose and set DISCORD_TOKEN to your Discord bot token.
 
 ```yaml
 services:
@@ -42,7 +42,7 @@ services:
     restart: unless-stopped
     container_name: quadratauge
     environment:
-      - DISCORD_TOKEN=TOKEN
+      - DISCORD_TOKEN={{ token }}
 ```
 
 ## Configuration
